@@ -1,3 +1,10 @@
 [gd_scene format=3 uid="uid://bp0ukv0be3bj8"]
 
+[ext_resource type="Script" uid="uid://bvdmggakfvx12" path="res://Scripts/main.gd" id="1_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://dr2ay6pnd203v" path="res://Scenes/slot_machine.tscn" id="1_jjgbg"]
+
 [node name="Main" type="Node2D" unique_id=182226471]
+script = ExtResource("1_bo1nx")
+
+[node name="SlotMachine" parent="." unique_id=14566815 instance=ExtResource("1_jjgbg")]
+position = Vector2(320, 192)

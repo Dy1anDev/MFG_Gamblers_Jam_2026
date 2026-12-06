@@ -1,0 +1,47 @@
+extends Node2D
+
+
+var can_pull : bool = false
+var is_dragging : bool = false
+
+var original_pos : Vector2
+
+var handle_speed : float = 0.3
+
+@onready var pivot_point : Node2D = $Crank/Pivot
+@onready var handle : Sprite2D = $Crank/Handle
+
+func _ready() -> void:
+	original_pos = handle.position
+
+
+
+func _process(_delta: float) -> void:
+	_spin()
+	
+
+func _on_area_2d_mouse_entered() -> void:
+	can_pull = true
+
+func _on_area_2d_mouse_exited() -> void:
+	can_pull = false
+
+func _spin():
+	if can_pull && Input.is_action_pressed("left_click"):
+		is_dragging = true
+	else:
+		is_dragging = false
+	
+	if is_dragging:
+		var pivot_dis = get_global_mouse_position().distance_to(pivot_point.global_position)
+		var dis_threshold = 10.0
+		
+		handle.position.y = lerp(handle.position.y, get_local_mouse_position().y, handle_speed)
+		if handle.position.y > pivot_point.position.y:
+			handle.position.y = pivot_point.position.y
+		
+		
+		if pivot_dis < dis_threshold:
+			EventBus.machine_spun.emit()
+	else:
+		handle.position.y = lerp(handle.position.y, original_pos.y, 0.5)
