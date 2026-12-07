@@ -7,4 +7,4 @@
 script = ExtResource("1_bo1nx")
 
 [node name="SlotMachine" parent="." unique_id=14566815 instance=ExtResource("1_jjgbg")]
-position = Vector2(320, 192)
+position = Vector2(224, 90)

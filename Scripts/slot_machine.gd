@@ -10,6 +10,7 @@ var handle_speed : float = 0.3
 
 @onready var pivot_point : Node2D = $Crank/Pivot
 @onready var handle : Sprite2D = $Crank/Handle
+@onready var arm_texture : Line2D = $ArmTexture
 
 func _ready() -> void:
 	original_pos = handle.position
@@ -32,11 +33,15 @@ func _spin():
 	else:
 		is_dragging = false
 	
+	arm_texture.set_point_position(1, handle.position)
+	
 	if is_dragging:
 		var pivot_dis = get_global_mouse_position().distance_to(pivot_point.global_position)
 		var dis_threshold = 10.0
+		#var arm_text_point = arm_texture.get_point_position(1)
 		
 		handle.position.y = lerp(handle.position.y, get_local_mouse_position().y, handle_speed)
+		
 		if handle.position.y > pivot_point.position.y:
 			handle.position.y = pivot_point.position.y
 		

@@ -1,3 +1,6 @@
 [gd_scene format=3 uid="uid://cimtlg2g6vs70"]
 
+[ext_resource type="Script" uid="uid://dop5rm568bb37" path="res://Scenes/machine_screen.gd" id="1_nx4ip"]
+
 [node name="MachineScreen" type="Node2D" unique_id=393842075]
+script = ExtResource("1_nx4ip")
