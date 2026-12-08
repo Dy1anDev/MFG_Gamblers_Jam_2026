@@ -1,6 +1,259 @@
 [gd_scene format=3 uid="uid://cimtlg2g6vs70"]
 
-[ext_resource type="Script" uid="uid://dop5rm568bb37" path="res://Scenes/machine_screen.gd" id="1_nx4ip"]
+[ext_resource type="Script" uid="uid://dop5rm568bb37" path="res://Scripts/machine_screen.gd" id="1_nx4ip"]
+[ext_resource type="Texture2D" uid="uid://cgi5a7sa5hwl2" path="res://Sprites/SpriteSheets/SlotStrip-sheet.png" id="2_0k5yc"]
 
-[node name="MachineScreen" type="Node2D" unique_id=393842075]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_royr4"]
+atlas = ExtResource("2_0k5yc")
+region = Rect2(0, 0, 6, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2ddf"]
+atlas = ExtResource("2_0k5yc")
+region = Rect2(0, 6, 6, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ccyue"]
+atlas = ExtResource("2_0k5yc")
+region = Rect2(0, 12, 6, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cdtsw"]
+atlas = ExtResource("2_0k5yc")
+region = Rect2(0, 18, 6, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14clm"]
+atlas = ExtResource("2_0k5yc")
+region = Rect2(0, 24, 6, 6)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_royr4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2ddf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ccyue")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cdtsw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_14clm")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="MachineScreen" type="Control" unique_id=310494504 node_paths=PackedStringArray("slots")]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_nx4ip")
+slots = [NodePath("PanelContainer/Panel1/AnimatedSprite2D"), NodePath("PanelContainer/Panel2/AnimatedSprite2D"), NodePath("PanelContainer/Panel3/AnimatedSprite2D"), NodePath("PanelContainer/Panel4/AnimatedSprite2D"), NodePath("PanelContainer/Panel5/AnimatedSprite2D"), NodePath("PanelContainer/Panel6/AnimatedSprite2D"), NodePath("PanelContainer/Panel7/AnimatedSprite2D"), NodePath("PanelContainer/Panel8/AnimatedSprite2D"), NodePath("PanelContainer/Panel9/AnimatedSprite2D"), NodePath("PanelContainer/Panel10/AnimatedSprite2D"), NodePath("PanelContainer/Panel11/AnimatedSprite2D"), NodePath("PanelContainer/Panel12/AnimatedSprite2D"), NodePath("PanelContainer/Panel13/AnimatedSprite2D"), NodePath("PanelContainer/Panel13/AnimatedSprite2D"), NodePath("PanelContainer/Panel15/AnimatedSprite2D")]
+
+[node name="BG" type="ColorRect" parent="." unique_id=335726792]
+layout_mode = 0
+offset_right = 60.0
+offset_bottom = 36.0
+color = Color(0.101960786, 0.10980392, 0.17254902, 1)
+
+[node name="PanelContainer" type="Control" parent="." unique_id=2119432448]
+anchors_preset = 0
+offset_right = 10.0
+offset_bottom = 10.0
+
+[node name="Panel1" type="Panel" parent="PanelContainer" unique_id=1155537579]
+layout_mode = 0
+offset_right = 12.0
+offset_bottom = 12.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel1" unique_id=320676744]
+position = Vector2(6, 6)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="Panel2" type="Panel" parent="PanelContainer" unique_id=1737801291]
+layout_mode = 0
+offset_left = 12.0
+offset_right = 24.0
+offset_bottom = 12.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel2" unique_id=1960076229]
+position = Vector2(6, 6)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="Panel3" type="Panel" parent="PanelContainer" unique_id=704025075]
+layout_mode = 0
+offset_left = 24.0
+offset_right = 36.0
+offset_bottom = 12.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel3" unique_id=247689044]
+position = Vector2(6, 6)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="Panel4" type="Panel" parent="PanelContainer" unique_id=301030456]
+layout_mode = 0
+offset_left = 48.0
+offset_right = 60.0
+offset_bottom = 12.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel4" unique_id=1688842475]
+position = Vector2(6, 6)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="Panel5" type="Panel" parent="PanelContainer" unique_id=865007428]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 12.0
+offset_right = 60.0
+offset_bottom = 24.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel5" unique_id=522484351]
+position = Vector2(6, 6)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="Panel6" type="Panel" parent="PanelContainer" unique_id=345307084]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 12.0
+offset_right = 48.0
+offset_bottom = 24.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel6" unique_id=1458235944]
+position = Vector2(6, 6)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="Panel7" type="Panel" parent="PanelContainer" unique_id=1629776245]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 12.0
+offset_right = 36.0
+offset_bottom = 24.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel7" unique_id=1282032410]
+position = Vector2(6, 6)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="Panel8" type="Panel" parent="PanelContainer" unique_id=869876984]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 24.0
+offset_bottom = 24.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel8" unique_id=182092525]
+position = Vector2(6, 6)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="Panel9" type="Panel" parent="PanelContainer" unique_id=814546591]
+layout_mode = 0
+offset_top = 12.0
+offset_right = 12.0
+offset_bottom = 24.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel9" unique_id=1153208889]
+position = Vector2(6, 6)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="Panel10" type="Panel" parent="PanelContainer" unique_id=811244520]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 12.0
+offset_bottom = 36.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel10" unique_id=1447075681]
+position = Vector2(6, 6)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="Panel11" type="Panel" parent="PanelContainer" unique_id=1715343447]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 24.0
+offset_right = 24.0
+offset_bottom = 36.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel11" unique_id=1841198012]
+position = Vector2(6, 6)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="Panel12" type="Panel" parent="PanelContainer" unique_id=1881715767]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 36.0
+offset_bottom = 36.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel12" unique_id=2034356863]
+position = Vector2(6, 6)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="Panel13" type="Panel" parent="PanelContainer" unique_id=1527362241]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 24.0
+offset_right = 48.0
+offset_bottom = 36.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel13" unique_id=1318143386]
+position = Vector2(6, 6)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="Panel14" type="Panel" parent="PanelContainer" unique_id=1019631762]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 24.0
+offset_right = 60.0
+offset_bottom = 36.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel14" unique_id=1608284396]
+position = Vector2(6, 6)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="Panel15" type="Panel" parent="PanelContainer" unique_id=1800426812]
+layout_mode = 0
+offset_left = 36.0
+offset_right = 48.0
+offset_bottom = 12.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel15" unique_id=956360254]
+position = Vector2(6, 6)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_g4v7s")

@@ -3,6 +3,7 @@ extends Node2D
 
 var can_pull : bool = false
 var is_dragging : bool = false
+var has_spun : bool = false
 
 var original_pos : Vector2
 
@@ -37,16 +38,19 @@ func _spin():
 	
 	if is_dragging:
 		var pivot_dis = get_global_mouse_position().distance_to(pivot_point.global_position)
-		var dis_threshold = 10.0
+		var dis_threshold = 8.0
 		#var arm_text_point = arm_texture.get_point_position(1)
 		
 		handle.position.y = lerp(handle.position.y, get_local_mouse_position().y, handle_speed)
 		
 		if handle.position.y > pivot_point.position.y:
-			handle.position.y = pivot_point.position.y
+			handle.position.y = lerp(handle.position.y, original_pos.y, 0.8)
 		
 		
-		if pivot_dis < dis_threshold:
+		if pivot_dis < dis_threshold && !has_spun:
+			has_spun = true
 			EventBus.machine_spun.emit()
+			
 	else:
 		handle.position.y = lerp(handle.position.y, original_pos.y, 0.5)
+		has_spun = false
