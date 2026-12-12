@@ -1,14 +1,9 @@
 [gd_scene format=3 uid="uid://cimtlg2g6vs70"]
 
 [ext_resource type="Script" uid="uid://dop5rm568bb37" path="res://Scripts/machine_screen.gd" id="1_nx4ip"]
-[ext_resource type="Texture2D" uid="uid://cgi5a7sa5hwl2" path="res://Sprites/SpriteSheets/SlotStrip-sheet.png" id="2_0k5yc"]
+[ext_resource type="Texture2D" uid="uid://bvgv8tchyh1v7" path="res://Sprites/SpriteSheets/SlotStrip.png" id="2_0k5yc"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0k5yc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_royr4"]
 atlas = ExtResource("2_0k5yc")
@@ -54,11 +49,45 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_royr4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kc1di"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ccyue"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cdtsw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_14clm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8hvkw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i0h7x"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q6tcs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bgymy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tmgru"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ht00i"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_brqp7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_73l4h"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w4mf6"]
+
 [node name="MachineScreen" type="Control" unique_id=310494504 node_paths=PackedStringArray("slots")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_nx4ip")
-slots = [NodePath("PanelContainer/Panel1/AnimatedSprite2D"), NodePath("PanelContainer/Panel2/AnimatedSprite2D"), NodePath("PanelContainer/Panel3/AnimatedSprite2D"), NodePath("PanelContainer/Panel4/AnimatedSprite2D"), NodePath("PanelContainer/Panel5/AnimatedSprite2D"), NodePath("PanelContainer/Panel6/AnimatedSprite2D"), NodePath("PanelContainer/Panel7/AnimatedSprite2D"), NodePath("PanelContainer/Panel8/AnimatedSprite2D"), NodePath("PanelContainer/Panel9/AnimatedSprite2D"), NodePath("PanelContainer/Panel10/AnimatedSprite2D"), NodePath("PanelContainer/Panel11/AnimatedSprite2D"), NodePath("PanelContainer/Panel12/AnimatedSprite2D"), NodePath("PanelContainer/Panel13/AnimatedSprite2D"), NodePath("PanelContainer/Panel13/AnimatedSprite2D"), NodePath("PanelContainer/Panel15/AnimatedSprite2D")]
+slots = [NodePath("Screen/Panel1/AnimatedSprite2D"), NodePath("Screen/Panel2/AnimatedSprite2D"), NodePath("Screen/Panel3/AnimatedSprite2D"), NodePath("Screen/Panel4/AnimatedSprite2D"), NodePath("Screen/Panel5/AnimatedSprite2D"), NodePath("Screen/Panel6/AnimatedSprite2D"), NodePath("Screen/Panel7/AnimatedSprite2D"), NodePath("Screen/Panel8/AnimatedSprite2D"), NodePath("Screen/Panel9/AnimatedSprite2D"), NodePath("Screen/Panel10/AnimatedSprite2D"), NodePath("Screen/Panel11/AnimatedSprite2D"), NodePath("Screen/Panel12/AnimatedSprite2D"), NodePath("Screen/Panel13/AnimatedSprite2D"), NodePath("Screen/Panel13/AnimatedSprite2D"), NodePath("Screen/Panel15/AnimatedSprite2D")]
+score_multiplier = 1.2
+icon_1_score = 10
+icon_2_score = 15
+icon_3_score = 25
+icon_4_score = 40
+icon_5_score = 50
 
 [node name="BG" type="ColorRect" parent="." unique_id=335726792]
 layout_mode = 0
@@ -66,194 +95,194 @@ offset_right = 60.0
 offset_bottom = 36.0
 color = Color(0.101960786, 0.10980392, 0.17254902, 1)
 
-[node name="PanelContainer" type="Control" parent="." unique_id=2119432448]
+[node name="Screen" type="Control" parent="." unique_id=2119432448]
 anchors_preset = 0
 offset_right = 10.0
 offset_bottom = 10.0
 
-[node name="Panel1" type="Panel" parent="PanelContainer" unique_id=1155537579]
+[node name="Panel1" type="Panel" parent="Screen" unique_id=1155537579]
 layout_mode = 0
 offset_right = 12.0
 offset_bottom = 12.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0k5yc")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel1" unique_id=320676744]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Screen/Panel1" unique_id=320676744]
 position = Vector2(6, 6)
-scale = Vector2(2, 2)
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 
-[node name="Panel2" type="Panel" parent="PanelContainer" unique_id=1737801291]
+[node name="Panel2" type="Panel" parent="Screen" unique_id=1737801291]
 layout_mode = 0
 offset_left = 12.0
 offset_right = 24.0
 offset_bottom = 12.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_royr4")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel2" unique_id=1960076229]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Screen/Panel2" unique_id=1960076229]
 position = Vector2(6, 6)
-scale = Vector2(2, 2)
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 
-[node name="Panel3" type="Panel" parent="PanelContainer" unique_id=704025075]
+[node name="Panel3" type="Panel" parent="Screen" unique_id=704025075]
 layout_mode = 0
 offset_left = 24.0
 offset_right = 36.0
 offset_bottom = 12.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_kc1di")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel3" unique_id=247689044]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Screen/Panel3" unique_id=247689044]
 position = Vector2(6, 6)
-scale = Vector2(2, 2)
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 
-[node name="Panel4" type="Panel" parent="PanelContainer" unique_id=301030456]
+[node name="Panel4" type="Panel" parent="Screen" unique_id=301030456]
 layout_mode = 0
 offset_left = 48.0
 offset_right = 60.0
 offset_bottom = 12.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ccyue")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel4" unique_id=1688842475]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Screen/Panel4" unique_id=1688842475]
 position = Vector2(6, 6)
-scale = Vector2(2, 2)
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 
-[node name="Panel5" type="Panel" parent="PanelContainer" unique_id=865007428]
+[node name="Panel5" type="Panel" parent="Screen" unique_id=865007428]
 layout_mode = 0
 offset_left = 48.0
 offset_top = 12.0
 offset_right = 60.0
 offset_bottom = 24.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_cdtsw")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel5" unique_id=522484351]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Screen/Panel5" unique_id=522484351]
 position = Vector2(6, 6)
-scale = Vector2(2, 2)
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 
-[node name="Panel6" type="Panel" parent="PanelContainer" unique_id=345307084]
+[node name="Panel6" type="Panel" parent="Screen" unique_id=345307084]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 12.0
 offset_right = 48.0
 offset_bottom = 24.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_14clm")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel6" unique_id=1458235944]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Screen/Panel6" unique_id=1458235944]
 position = Vector2(6, 6)
-scale = Vector2(2, 2)
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 
-[node name="Panel7" type="Panel" parent="PanelContainer" unique_id=1629776245]
+[node name="Panel7" type="Panel" parent="Screen" unique_id=1629776245]
 layout_mode = 0
 offset_left = 24.0
 offset_top = 12.0
 offset_right = 36.0
 offset_bottom = 24.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_8hvkw")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel7" unique_id=1282032410]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Screen/Panel7" unique_id=1282032410]
 position = Vector2(6, 6)
-scale = Vector2(2, 2)
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 
-[node name="Panel8" type="Panel" parent="PanelContainer" unique_id=869876984]
+[node name="Panel8" type="Panel" parent="Screen" unique_id=869876984]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 12.0
 offset_right = 24.0
 offset_bottom = 24.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_i0h7x")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel8" unique_id=182092525]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Screen/Panel8" unique_id=182092525]
 position = Vector2(6, 6)
-scale = Vector2(2, 2)
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 
-[node name="Panel9" type="Panel" parent="PanelContainer" unique_id=814546591]
+[node name="Panel9" type="Panel" parent="Screen" unique_id=814546591]
 layout_mode = 0
 offset_top = 12.0
 offset_right = 12.0
 offset_bottom = 24.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_q6tcs")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel9" unique_id=1153208889]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Screen/Panel9" unique_id=1153208889]
 position = Vector2(6, 6)
-scale = Vector2(2, 2)
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 
-[node name="Panel10" type="Panel" parent="PanelContainer" unique_id=811244520]
+[node name="Panel10" type="Panel" parent="Screen" unique_id=811244520]
 layout_mode = 0
 offset_top = 24.0
 offset_right = 12.0
 offset_bottom = 36.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_bgymy")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel10" unique_id=1447075681]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Screen/Panel10" unique_id=1447075681]
 position = Vector2(6, 6)
-scale = Vector2(2, 2)
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 
-[node name="Panel11" type="Panel" parent="PanelContainer" unique_id=1715343447]
+[node name="Panel11" type="Panel" parent="Screen" unique_id=1715343447]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 24.0
 offset_right = 24.0
 offset_bottom = 36.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_tmgru")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel11" unique_id=1841198012]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Screen/Panel11" unique_id=1841198012]
 position = Vector2(6, 6)
-scale = Vector2(2, 2)
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 
-[node name="Panel12" type="Panel" parent="PanelContainer" unique_id=1881715767]
+[node name="Panel12" type="Panel" parent="Screen" unique_id=1881715767]
 layout_mode = 0
 offset_left = 24.0
 offset_top = 24.0
 offset_right = 36.0
 offset_bottom = 36.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ht00i")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel12" unique_id=2034356863]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Screen/Panel12" unique_id=2034356863]
 position = Vector2(6, 6)
-scale = Vector2(2, 2)
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 
-[node name="Panel13" type="Panel" parent="PanelContainer" unique_id=1527362241]
+[node name="Panel13" type="Panel" parent="Screen" unique_id=1527362241]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 24.0
 offset_right = 48.0
 offset_bottom = 36.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_brqp7")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel13" unique_id=1318143386]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Screen/Panel13" unique_id=1318143386]
 position = Vector2(6, 6)
-scale = Vector2(2, 2)
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 
-[node name="Panel14" type="Panel" parent="PanelContainer" unique_id=1019631762]
+[node name="Panel14" type="Panel" parent="Screen" unique_id=1019631762]
 layout_mode = 0
 offset_left = 48.0
 offset_top = 24.0
 offset_right = 60.0
 offset_bottom = 36.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_73l4h")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel14" unique_id=1608284396]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Screen/Panel14" unique_id=1608284396]
 position = Vector2(6, 6)
-scale = Vector2(2, 2)
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 
-[node name="Panel15" type="Panel" parent="PanelContainer" unique_id=1800426812]
+[node name="Panel15" type="Panel" parent="Screen" unique_id=1800426812]
 layout_mode = 0
 offset_left = 36.0
 offset_right = 48.0
 offset_bottom = 12.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_w4mf6")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/Panel15" unique_id=956360254]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Screen/Panel15" unique_id=956360254]
 position = Vector2(6, 6)
-scale = Vector2(2, 2)
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_g4v7s")

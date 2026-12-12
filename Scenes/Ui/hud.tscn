@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://dgt55j1jp2ik4"]
+
+[ext_resource type="Script" uid="uid://lpd8h0ehylx3" path="res://Scripts/Ui/hud.gd" id="1_3n18v"]
+[ext_resource type="Texture2D" uid="uid://b5tfepxlyhdv6" path="res://Sprites/User Interface/SidebarSprite.png" id="2_1hu53"]
+[ext_resource type="FontFile" uid="uid://tcntipkv8qws" path="res://Fonts/LowresPixel-Regular.otf" id="3_k03l4"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jjvhh"]
+texture = ExtResource("2_1hu53")
+axis_stretch_horizontal = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1hu53"]
+bg_color = Color(0.101960786, 0.10980392, 0.17254902, 1)
+border_color = Color(0.101960786, 0.10980392, 0.17254902, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="Hud" type="Control" unique_id=1318525414]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3n18v")
+
+[node name="Sidebar" type="Panel" parent="." unique_id=353183094]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 16.0
+offset_top = -90.0
+offset_right = -222.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_jjvhh")
+
+[node name="Panel" type="Panel" parent="Sidebar" unique_id=1274420617]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 80.0
+offset_right = 72.0
+offset_bottom = 99.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1hu53")
+
+[node name="Score" type="Label" parent="Sidebar/Panel" unique_id=1642762487]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -14.0
+offset_top = 2.0
+offset_right = 14.0
+offset_bottom = 19.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_k03l4")
+text = "000"
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="Sidebar/Panel" unique_id=595302025]
+layout_mode = 0
+offset_top = -9.0
+offset_right = 58.0
+offset_bottom = 2.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1hu53")
+
+[node name="ScoreText" type="Label" parent="Sidebar/Panel/Panel" unique_id=103448262]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -27.0
+offset_right = 27.0
+offset_bottom = 10.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_k03l4")
+theme_override_font_sizes/font_size = 9
+text = "Total Score:"
+
+[node name="Round" type="Panel" parent="Sidebar" unique_id=892654159]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 72.0
+offset_bottom = 27.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1hu53")
+
+[node name="RoundNum" type="Label" parent="Sidebar/Round" unique_id=666668445]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.0
+offset_top = -8.5
+offset_right = 28.0
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_k03l4")
+text = "Round 1"
+
+[node name="RequiredScore" type="Panel" parent="Sidebar" unique_id=1784041685]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 41.0
+offset_right = 72.0
+offset_bottom = 60.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1hu53")
+
+[node name="Panel3" type="Panel" parent="Sidebar/RequiredScore" unique_id=360097044]
+layout_mode = 0
+offset_top = -6.0
+offset_right = 41.0
+offset_bottom = 2.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1hu53")
+
+[node name="RequiredScoreText" type="Label" parent="Sidebar/RequiredScore" unique_id=337103461]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.0
+offset_top = -14.5
+offset_right = 8.0
+offset_bottom = -9.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_k03l4")
+theme_override_font_sizes/font_size = 5
+text = "Required  Score:"
+horizontal_alignment = 1
+
+[node name="Score" type="Label" parent="Sidebar/RequiredScore" unique_id=1179565274]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -14.0
+offset_top = 2.0
+offset_right = 14.0
+offset_bottom = 19.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_k03l4")
+text = "5000"
+horizontal_alignment = 1
