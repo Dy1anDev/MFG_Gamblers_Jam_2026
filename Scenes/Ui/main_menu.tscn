@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://td2qfq7lymb"]
+
+[ext_resource type="Script" uid="uid://cr7yaf4l1j7k4" path="res://Scenes/Ui/main_menu.gd" id="1_4p4ur"]
+[ext_resource type="Shader" uid="uid://h6fgoxeqwti4" path="res://Shaders/backgroundShader.gdshader" id="2_4p4ur"]
+[ext_resource type="FontFile" uid="uid://tcntipkv8qws" path="res://Fonts/LowresPixel-Regular.otf" id="2_sxfcg"]
+[ext_resource type="Texture2D" uid="uid://bnjftlrxljt7r" path="res://Sprites/User Interface/Background.png" id="3_fgwqc"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_l05bk"]
+load_path = "res://.godot/imported/UpgradeMenu.png-65385e31e94d62a77d86d771e1c87a9f.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yyf7u"]
+texture = SubResource("CompressedTexture2D_l05bk")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l05bk"]
+bg_color = Color(0.101960786, 0.10980392, 0.17254902, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yyf7u"]
+shader = ExtResource("2_4p4ur")
+shader_parameter/tiling = Vector2(10, 10)
+shader_parameter/scroll_speed = Vector2(0.5, 0.5)
+shader_parameter/tint_color = Color(1, 1, 1, 1)
+
+[node name="MainMenu" type="Control" unique_id=2041263047]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4p4ur")
+
+[node name="MainPanel" type="Panel" parent="." unique_id=1223913547]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -68.0
+offset_right = 74.999695
+offset_bottom = 89.99988
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxTexture_yyf7u")
+
+[node name="Title" type="Label" parent="MainPanel" unique_id=1854654279]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.999847
+offset_top = -59.99994
+offset_right = 61.000153
+offset_bottom = -44.99994
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.101960786, 0.10980392, 0.17254902, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_sxfcg")
+theme_override_font_sizes/font_size = 15
+text = "Gambler's Slots"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="MainPanel" unique_id=811517578]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -57.5
+offset_top = -15.5
+offset_right = 57.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_sxfcg")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_l05bk")
+text = "Play"
+
+[node name="BackgroundTexture" type="TextureRect" parent="." unique_id=756137854]
+z_index = -2
+material = SubResource("ShaderMaterial_yyf7u")
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 45.0
+scale = Vector2(4, 4)
+mouse_filter = 2
+texture = ExtResource("3_fgwqc")
+expand_mode = 1
+stretch_mode = 1
+
+[connection signal="button_up" from="MainPanel/PlayButton" to="." method="_on_play_button_button_up"]

@@ -18,8 +18,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-GameManager="*uid://dch6gjam6di5n"
 EventBus="*uid://cfiq0lkv44ki5"
+GameManager="*uid://dch6gjam6di5n"
 
 [display]
 

@@ -36,6 +36,36 @@ texture = ExtResource("5_3b7qd")
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
+[sub_resource type="Animation" id="Animation_sj3f8"]
+resource_name = "LoseScreenHide"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LoseScreen:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector2(164, 45), Vector2(164, -90)]
+}
+
+[sub_resource type="Animation" id="Animation_pbgew"]
+resource_name = "LoseScreenShow"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LoseScreen:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector2(164, -90), Vector2(164, 45)]
+}
+
 [sub_resource type="Animation" id="Animation_xsa4e"]
 length = 0.001
 tracks/0/type = "value"
@@ -49,6 +79,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(134, 180)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LoseScreen:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(164, 45)]
 }
 
 [sub_resource type="Animation" id="Animation_ew2lp"]
@@ -83,6 +125,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ew2lp"]
 _data = {
+&"LoseScreenHide": SubResource("Animation_sj3f8"),
+&"LoseScreenShow": SubResource("Animation_pbgew"),
 &"RESET": SubResource("Animation_xsa4e"),
 &"UpgradeMenuHide": SubResource("Animation_ew2lp"),
 &"UpgradeMenuShow": SubResource("Animation_3b7qd")
@@ -410,7 +454,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_k03l4")
 theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxFlat_3b7qd")
-text = "+20 Score Types"
+text = "+10 Score Types"
 
 [node name="UpgradeSpinsButton" type="Button" parent="UpgradePanel" unique_id=1764317884]
 layout_mode = 0
@@ -428,7 +472,7 @@ layout_mode = 0
 offset_left = 164.0
 offset_top = 45.0
 offset_right = 254.0
-offset_bottom = 135.0
+offset_bottom = 134.99983
 theme_override_styles/panel = SubResource("StyleBoxTexture_3b7qd")
 
 [node name="RetryButton" type="Button" parent="LoseScreen" unique_id=1521589211]
@@ -483,3 +527,5 @@ libraries/ = SubResource("AnimationLibrary_ew2lp")
 [connection signal="button_down" from="UpgradePanel/UpgradeScoringButton" to="." method="_on_upgrade_scoring_button_button_down"]
 [connection signal="button_up" from="UpgradePanel/UpgradeScoringButton" to="." method="_on_upgrade_scoring_button_button_up"]
 [connection signal="button_up" from="UpgradePanel/UpgradeSpinsButton" to="." method="_on_upgrade_spins_button_button_up"]
+[connection signal="button_up" from="LoseScreen/RetryButton" to="." method="_on_retry_button_button_up"]
+[connection signal="button_up" from="LoseScreen/MenuButton" to="." method="_on_menu_button_button_up"]

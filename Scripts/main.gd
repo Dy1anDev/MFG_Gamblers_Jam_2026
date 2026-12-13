@@ -23,7 +23,7 @@ func _on_round_win():
 	animation_player.play("SlotMachineHide")
 
 func _on_round_lose():
-	
+	animation_player.play("SlotMachineHide")
 
 func _on_upgrade_selected():
 	_start_round()
@@ -35,7 +35,10 @@ func _end_round():
 			GameManager.round_ended = true
 			EventBus.round_lose.emit()
 			print("you lose")
-		else: print("you win!!")
+		else: 
+			GameManager.round_ended = true
+			EventBus.round_win.emit()
+			print("you win!!")
 	if GameManager.total_score >= GameManager.required_score && GameManager.round_ended == false:
 		GameManager.round_ended = true
 		EventBus.round_win.emit()
@@ -47,7 +50,7 @@ func _end_round():
 
 func _start_round():
 	GameManager.round_ended = false
-	GameManager.required_score = round(GameManager.required_score * 1.4)
+	GameManager.required_score = round(GameManager.required_score * 1.5)
 	GameManager.total_score = 0
 	GameManager.num_of_spins = GameManager.max_spins
 	GameManager.round_num += 1

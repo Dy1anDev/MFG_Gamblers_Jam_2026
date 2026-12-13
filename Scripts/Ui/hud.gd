@@ -11,10 +11,17 @@ extends Control
 @onready var upgrade_panel := $UpgradePanel
 @onready var animation_player := $AnimationPlayer
 
+#lose screen variables
+@onready var lose_screen := $LoseScreen
+@onready var retry_button := $LoseScreen/RetryButton
+@onready var menu_button := $LoseScreen/MenuButton
+
 
 func _ready() -> void:
 	EventBus.round_win.connect(_on_round_win)
+	EventBus.round_lose.connect(_on_round_lose)
 	EventBus.upgrade_selected.connect(_on_upgrade_selected)
+	lose_screen.hide()
 
 func _process(_delta: float) -> void:
 	score_label.text = "$" + str(GameManager.total_score)
@@ -25,6 +32,11 @@ func _process(_delta: float) -> void:
 
 func _on_round_win():
 	animation_player.play("UpgradeMenuShow")
+
+func _on_round_lose():
+	lose_screen.show()
+	animation_player.play("LoseScreenShow")
+	
 
 func _on_upgrade_selected():
 	animation_player.play("UpgradeMenuHide")
@@ -40,3 +52,11 @@ func _on_upgrade_mult_button_button_up() -> void:
 func _on_upgrade_scoring_button_button_up() -> void:
 	EventBus.scoring_upgraded.emit()
 	EventBus.upgrade_selected.emit()
+
+func _on_retry_button_button_up() -> void:
+	GameManager._reset()
+	get_tree().reload_current_scene()
+
+func _on_menu_button_button_up() -> void:
+	GameManager._reset()
+	get_tree().change_scene_to_file("res://Scenes/Ui/main_menu.tscn")

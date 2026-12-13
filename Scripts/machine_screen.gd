@@ -80,11 +80,11 @@ func _score():
 
 
 func _on_scoring_upgraded():
-	icon_1_score += 20
-	icon_2_score += 20
-	icon_3_score += 20
-	icon_4_score += 20
-	icon_5_score += 20
+	icon_1_score += 10
+	icon_2_score += 10
+	icon_3_score += 10
+	icon_4_score += 10
+	icon_5_score += 10
 	print("score upgraded")
 
 func _on_mult_upgraded():
