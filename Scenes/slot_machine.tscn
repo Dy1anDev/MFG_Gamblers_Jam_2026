@@ -20,6 +20,7 @@ texture = ExtResource("2_2rg1w")
 texture_mode = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2115429551]
+position = Vector2(-0.435, 0)
 scale = Vector2(2, 2)
 texture = ExtResource("2_s1yih")
 

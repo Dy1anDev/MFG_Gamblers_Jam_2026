@@ -82,7 +82,6 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_nx4ip")
 slots = [NodePath("Screen/Panel1/AnimatedSprite2D"), NodePath("Screen/Panel2/AnimatedSprite2D"), NodePath("Screen/Panel3/AnimatedSprite2D"), NodePath("Screen/Panel4/AnimatedSprite2D"), NodePath("Screen/Panel5/AnimatedSprite2D"), NodePath("Screen/Panel6/AnimatedSprite2D"), NodePath("Screen/Panel7/AnimatedSprite2D"), NodePath("Screen/Panel8/AnimatedSprite2D"), NodePath("Screen/Panel9/AnimatedSprite2D"), NodePath("Screen/Panel10/AnimatedSprite2D"), NodePath("Screen/Panel11/AnimatedSprite2D"), NodePath("Screen/Panel12/AnimatedSprite2D"), NodePath("Screen/Panel13/AnimatedSprite2D"), NodePath("Screen/Panel13/AnimatedSprite2D"), NodePath("Screen/Panel15/AnimatedSprite2D")]
-score_multiplier = 1.2
 icon_1_score = 10
 icon_2_score = 15
 icon_3_score = 25

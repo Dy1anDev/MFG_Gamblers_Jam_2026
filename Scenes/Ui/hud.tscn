@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://lpd8h0ehylx3" path="res://Scripts/Ui/hud.gd" id="1_3n18v"]
 [ext_resource type="Texture2D" uid="uid://b5tfepxlyhdv6" path="res://Sprites/User Interface/SidebarSprite.png" id="2_1hu53"]
 [ext_resource type="FontFile" uid="uid://tcntipkv8qws" path="res://Fonts/LowresPixel-Regular.otf" id="3_k03l4"]
+[ext_resource type="Texture2D" uid="uid://bj2ct8mktjrdl" path="res://Sprites/User Interface/UpgradeMenu.png" id="4_xsa4e"]
+[ext_resource type="Texture2D" uid="uid://bjg05yol21rvm" path="res://Sprites/User Interface/LoseScreen.png" id="5_3b7qd"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jjvhh"]
 texture = ExtResource("2_1hu53")
@@ -16,6 +18,75 @@ corner_radius_top_right = 1
 corner_radius_bottom_right = 1
 corner_radius_bottom_left = 1
 shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kry3j"]
+texture = ExtResource("4_xsa4e")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3b7qd"]
+bg_color = Color(0.101960786, 0.10980392, 0.17254902, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3b7qd"]
+texture = ExtResource("5_3b7qd")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="Animation" id="Animation_xsa4e"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UpgradePanel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(134, 180)]
+}
+
+[sub_resource type="Animation" id="Animation_ew2lp"]
+resource_name = "UpgradeMenuHide"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UpgradePanel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(2, 0.5),
+"update": 0,
+"values": [Vector2(134, 22), Vector2(134, 180)]
+}
+
+[sub_resource type="Animation" id="Animation_3b7qd"]
+resource_name = "UpgradeMenuShow"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UpgradePanel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector2(134, 180), Vector2(134, 22)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ew2lp"]
+_data = {
+&"RESET": SubResource("Animation_xsa4e"),
+&"UpgradeMenuHide": SubResource("Animation_ew2lp"),
+&"UpgradeMenuShow": SubResource("Animation_3b7qd")
+}
 
 [node name="Hud" type="Control" unique_id=1318525414]
 layout_mode = 3
@@ -40,36 +111,39 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_jjvhh")
 
-[node name="Panel" type="Panel" parent="Sidebar" unique_id=1274420617]
+[node name="TotalScore" type="Panel" parent="Sidebar" unique_id=1274420617]
 layout_mode = 0
 offset_left = 8.0
-offset_top = 80.0
+offset_top = 77.0
 offset_right = 72.0
-offset_bottom = 99.0
+offset_bottom = 96.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_1hu53")
 
-[node name="Score" type="Label" parent="Sidebar/Panel" unique_id=1642762487]
+[node name="Score" type="Label" parent="Sidebar/TotalScore" unique_id=1642762487]
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
+anchor_bottom = 0.5
 offset_left = -14.0
-offset_top = 2.0
+offset_top = -8.5
 offset_right = 14.0
-offset_bottom = 19.0
+offset_bottom = 8.5
 grow_horizontal = 2
+grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_k03l4")
-text = "000"
+text = "$0"
 horizontal_alignment = 1
 
-[node name="Panel" type="Panel" parent="Sidebar/Panel" unique_id=595302025]
+[node name="Panel" type="Panel" parent="Sidebar/TotalScore" unique_id=595302025]
 layout_mode = 0
 offset_top = -9.0
 offset_right = 58.0
 offset_bottom = 2.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_1hu53")
 
-[node name="ScoreText" type="Label" parent="Sidebar/Panel/Panel" unique_id=103448262]
+[node name="ScoreText" type="Label" parent="Sidebar/TotalScore/Panel" unique_id=103448262]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -80,7 +154,137 @@ offset_bottom = 10.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("3_k03l4")
 theme_override_font_sizes/font_size = 9
-text = "Total Score:"
+text = "Total Money:"
+
+[node name="Multiplier" type="Panel" parent="Sidebar" unique_id=692340762]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -33.0
+offset_top = -68.0
+offset_right = 31.0
+offset_bottom = -49.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1hu53")
+
+[node name="MultAmount" type="Label" parent="Sidebar/Multiplier" unique_id=735001482]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.0
+offset_top = -8.5
+offset_right = 9.0
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_k03l4")
+text = "x1.0"
+horizontal_alignment = 1
+
+[node name="Multiplier" type="Panel" parent="Sidebar/Multiplier" unique_id=1466599844]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = -27.0
+offset_right = 16.0
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1hu53")
+
+[node name="MultiplierText" type="Label" parent="Sidebar/Multiplier/Multiplier" unique_id=119713655]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -21.5
+offset_top = -5.0
+offset_right = 21.5
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_k03l4")
+theme_override_font_sizes/font_size = 9
+text = "Multiplier:"
+horizontal_alignment = 1
+
+[node name="Spins" type="Panel" parent="Sidebar" unique_id=1379263566]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -33.0
+offset_top = -33.0
+offset_right = 31.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1hu53")
+
+[node name="SpinsLeft" type="Label" parent="Sidebar/Spins" unique_id=633678619]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.0
+offset_top = -8.5
+offset_right = 9.0
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_k03l4")
+text = "3"
+horizontal_alignment = 1
+
+[node name="Title" type="Panel" parent="Sidebar/Spins" unique_id=1786648713]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = -27.0
+offset_right = 20.0
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1hu53")
+
+[node name="SpinsLeftText" type="Label" parent="Sidebar/Spins/Title" unique_id=353759956]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -21.5
+offset_top = -5.0
+offset_right = 21.5
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_k03l4")
+theme_override_font_sizes/font_size = 9
+text = "Spins Left:"
+horizontal_alignment = 1
 
 [node name="Round" type="Panel" parent="Sidebar" unique_id=892654159]
 layout_mode = 0
@@ -105,6 +309,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_k03l4")
 text = "Round 1"
+horizontal_alignment = 1
 
 [node name="RequiredScore" type="Panel" parent="Sidebar" unique_id=1784041685]
 layout_mode = 0
@@ -136,7 +341,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_k03l4")
 theme_override_font_sizes/font_size = 5
-text = "Required  Score:"
+text = "Required  Money:"
 horizontal_alignment = 1
 
 [node name="Score" type="Label" parent="Sidebar/RequiredScore" unique_id=1179565274]
@@ -150,5 +355,131 @@ offset_right = 14.0
 offset_bottom = 19.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("3_k03l4")
-text = "5000"
+text = "$100"
 horizontal_alignment = 1
+
+[node name="UpgradePanel" type="Panel" parent="." unique_id=565895272]
+layout_mode = 0
+offset_left = 134.0
+offset_top = 180.0
+offset_right = 283.9997
+offset_bottom = 337.99988
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxTexture_kry3j")
+
+[node name="Upgrades" type="Label" parent="UpgradePanel" unique_id=288113089]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.0
+offset_top = -62.0
+offset_right = 29.0
+offset_bottom = -45.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.101960786, 0.10980392, 0.17254902, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("3_k03l4")
+theme_override_font_sizes/font_size = 24
+text = "Upgrades:"
+horizontal_alignment = 1
+
+[node name="UpgradeMultButton" type="Button" parent="UpgradePanel" unique_id=581746972]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 49.0
+offset_right = 132.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_k03l4")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_3b7qd")
+text = "+0.2 Multiplier"
+
+[node name="UpgradeScoringButton" type="Button" parent="UpgradePanel" unique_id=1882397349]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 85.0
+offset_right = 132.0
+offset_bottom = 116.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_k03l4")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_3b7qd")
+text = "+20 Score Types"
+
+[node name="UpgradeSpinsButton" type="Button" parent="UpgradePanel" unique_id=1764317884]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 121.0
+offset_right = 132.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("3_k03l4")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_3b7qd")
+text = "+1 Extra Spin"
+
+[node name="LoseScreen" type="Panel" parent="." unique_id=1621977636]
+layout_mode = 0
+offset_left = 164.0
+offset_top = 45.0
+offset_right = 254.0
+offset_bottom = 135.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_3b7qd")
+
+[node name="RetryButton" type="Button" parent="LoseScreen" unique_id=1521589211]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 41.0
+offset_right = 70.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_k03l4")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_3b7qd")
+text = "Retry"
+
+[node name="MenuButton" type="Button" parent="LoseScreen" unique_id=1553760262]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 63.0
+offset_right = 70.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_k03l4")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_3b7qd")
+text = "Menu"
+
+[node name="RoundNum" type="Label" parent="LoseScreen" unique_id=1836664040]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -29.5
+offset_top = -30.175
+offset_right = 29.5
+offset_bottom = -15.174988
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.101960786, 0.10980392, 0.17254902, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("3_k03l4")
+theme_override_font_sizes/font_size = 14
+text = "You lose:"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1262197994]
+libraries/ = SubResource("AnimationLibrary_ew2lp")
+
+[connection signal="button_up" from="UpgradePanel/UpgradeMultButton" to="." method="_on_upgrade_mult_button_button_up"]
+[connection signal="button_down" from="UpgradePanel/UpgradeScoringButton" to="." method="_on_upgrade_scoring_button_button_down"]
+[connection signal="button_up" from="UpgradePanel/UpgradeScoringButton" to="." method="_on_upgrade_scoring_button_button_up"]
+[connection signal="button_up" from="UpgradePanel/UpgradeSpinsButton" to="." method="_on_upgrade_spins_button_button_up"]

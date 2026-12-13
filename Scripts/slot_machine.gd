@@ -7,7 +7,7 @@ var has_spun : bool = false
 
 var original_pos : Vector2
 
-var handle_speed : float = 0.3
+var handle_speed : float = 0.5
 
 @onready var pivot_point : Node2D = $Crank/Pivot
 @onready var handle : Sprite2D = $Crank/Handle
@@ -16,11 +16,8 @@ var handle_speed : float = 0.3
 func _ready() -> void:
 	original_pos = handle.position
 
-
-
 func _process(_delta: float) -> void:
 	_spin()
-	
 
 func _on_area_2d_mouse_entered() -> void:
 	can_pull = true
@@ -29,7 +26,7 @@ func _on_area_2d_mouse_exited() -> void:
 	can_pull = false
 
 func _spin():
-	if can_pull && Input.is_action_pressed("left_click"):
+	if can_pull && Input.is_action_pressed("left_click") && GameManager.num_of_spins > 0:
 		is_dragging = true
 	else:
 		is_dragging = false
@@ -46,6 +43,8 @@ func _spin():
 		if handle.position.y > pivot_point.position.y:
 			handle.position.y = lerp(handle.position.y, original_pos.y, 0.8)
 		
+		if handle.position.y < original_pos.y:
+			handle.position.y = lerp(handle.position.y, original_pos.y, 0.8)
 		
 		if pivot_dis < dis_threshold && !has_spun:
 			has_spun = true

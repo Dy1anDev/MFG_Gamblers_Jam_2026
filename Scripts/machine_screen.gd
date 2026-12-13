@@ -6,7 +6,7 @@ extends Control
 @export var slots : Array[AnimatedSprite2D] = []
 
 #Scoring variables
-@export var score_multiplier : float = 1.0
+#@export var score_multiplier : float = 1.0
 @export var icon_1_score : int
 @export var icon_2_score : int
 @export var icon_3_score : int
@@ -20,8 +20,13 @@ var matches : Dictionary = {}
 
 
 func _ready() -> void:
+	_connect_signals()
+
+func _connect_signals():
 	EventBus.machine_spun.connect(_on_machine_spun)
-	
+	EventBus.mult_upgraded.connect(_on_mult_upgraded)
+	EventBus.scoring_upgraded.connect(_on_scoring_upgraded)
+	EventBus.spins_upgraded.connect(_on_spins_upgraded)
 
 func _spin():
 	_get_values()
@@ -68,7 +73,24 @@ func _score():
 				score_earned += icon_5_score * matches[num]
 			print("score earned: ", score_earned)
 	
-	GameManager.total_score += round(score_earned * score_multiplier)
+	GameManager.total_score += round(score_earned * GameManager.score_multiplier)
 	print(GameManager.total_score)
 	score_earned = 0
 	matches.clear()
+
+
+func _on_scoring_upgraded():
+	icon_1_score += 20
+	icon_2_score += 20
+	icon_3_score += 20
+	icon_4_score += 20
+	icon_5_score += 20
+	print("score upgraded")
+
+func _on_mult_upgraded():
+	GameManager.score_multiplier += 0.2
+	print("score_multiplier")
+
+func _on_spins_upgraded():
+	GameManager.max_spins += 1
+	print(GameManager.num_of_spins)

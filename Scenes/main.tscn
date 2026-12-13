@@ -3,17 +3,147 @@
 [ext_resource type="Script" uid="uid://bvdmggakfvx12" path="res://Scripts/main.gd" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://dr2ay6pnd203v" path="res://Scenes/slot_machine.tscn" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://dgt55j1jp2ik4" path="res://Scenes/Ui/hud.tscn" id="3_8gbba"]
+[ext_resource type="Texture2D" uid="uid://bnjftlrxljt7r" path="res://Sprites/User Interface/Background.png" id="3_kry3j"]
+[ext_resource type="Shader" uid="uid://h6fgoxeqwti4" path="res://Shaders/backgroundShader.gdshader" id="4_jjvhh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8gbba"]
+shader = ExtResource("4_jjvhh")
+shader_parameter/tiling = Vector2(10, 10)
+shader_parameter/scroll_speed = Vector2(0.5, 0.5)
+shader_parameter/tint_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_jjvhh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SlotMachine:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(224, 90)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SlotMachine:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.034906585]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SlotMachine:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_kry3j"]
+resource_name = "SlotMachineHide"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SlotMachine:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1e-05, 1e-05)]
+}
+
+[sub_resource type="Animation" id="Animation_21xkr"]
+resource_name = "SlotMachineShow"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SlotMachine:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.9, 1),
+"transitions": PackedFloat32Array(1, 0.5, 2),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1.1, 1.1), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_8gbba"]
+resource_name = "idle"
+length = 10.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SlotMachine:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5, 10),
+"transitions": PackedFloat32Array(0.57434905, 1, 0.2871747),
+"update": 0,
+"values": [Vector2(224, 90), Vector2(226, 90), Vector2(224, 90)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SlotMachine:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5, 10),
+"transitions": PackedFloat32Array(2, -2, 0.5),
+"update": 0,
+"values": [-0.01745329251994329, 0.01745329251994329, -0.01745329251994329]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jjvhh"]
+_data = {
+&"RESET": SubResource("Animation_jjvhh"),
+&"SlotMachineHide": SubResource("Animation_kry3j"),
+&"SlotMachineShow": SubResource("Animation_21xkr"),
+&"idle": SubResource("Animation_8gbba")
+}
 
 [node name="Main" type="Node2D" unique_id=182226471]
 script = ExtResource("1_bo1nx")
 
-[node name="SlotMachine" parent="." unique_id=14566815 instance=ExtResource("1_jjgbg")]
-z_index = 4
-position = Vector2(224, 90)
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=594955121]
+layer = -1
+
+[node name="BackgroundTexture" type="TextureRect" parent="CanvasLayer" unique_id=914349932]
+z_index = -2
+material = SubResource("ShaderMaterial_8gbba")
+offset_right = 80.0
+offset_bottom = 45.0
+scale = Vector2(4, 4)
+mouse_filter = 2
+texture = ExtResource("3_kry3j")
+expand_mode = 1
+stretch_mode = 1
 
 [node name="Hud" parent="CanvasLayer" unique_id=1318525414 instance=ExtResource("3_8gbba")]
 offset_left = 5.0
 offset_right = 5.0
-mouse_filter = 2
+mouse_filter = 1
+
+[node name="SlotMachine" parent="." unique_id=14566815 instance=ExtResource("1_jjgbg")]
+position = Vector2(224, 90)
+rotation = -0.034906585
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=465740942]
+libraries/ = SubResource("AnimationLibrary_jjvhh")
+autoplay = &"idle"
